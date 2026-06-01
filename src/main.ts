@@ -39,9 +39,7 @@ async function bootstrap(): Promise<void> {
 
   const swaggerConfig = new DocumentBuilder()
     .setTitle('Comments API')
-    .setDescription(
-      'SPA Comments test task — Junior+ backend (NestJS + Prisma).',
-    )
+    .setDescription('SPA Comments test task')
     .setVersion('1.0')
     .addBearerAuth()
     .build();
