@@ -3,6 +3,9 @@
 /node_modules
 /build
 
+# bundled frontend SPA (created by the Docker build / local prod testing)
+/client
+
 # Logs
 logs
 *.log
