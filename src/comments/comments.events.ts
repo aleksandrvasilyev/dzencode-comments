@@ -7,4 +7,3 @@ export interface CommentCreatedEvent {
 
 export const COMMENTS_QUEUE = 'comments';
 export const JOB_PROCESS_COMMENT = 'process-comment';
-
