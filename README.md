@@ -2,6 +2,8 @@
 
 A small full-stack comments board (SPA test task).
 
+![Comments app](docs/screenshot.png)
+
 - **Backend** — NestJS + Prisma (PostgreSQL), Redis/BullMQ, WebSocket, server-side
   CAPTCHA, HTML sanitization, image/text file uploads.
 - **Frontend** — React 19 SPA (React Router 7, Tailwind CSS 4, socket.io-client).
