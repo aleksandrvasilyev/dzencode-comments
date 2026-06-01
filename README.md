@@ -37,7 +37,7 @@ A small full-stack comments board (SPA test task).
 ## Get the code
 
 ```bash
-git clone <repository-url> dzencode-comments
+git clone https://github.com/aleksandrvasilyev/dzencode-comments.git dzencode-comments
 cd dzencode-comments
 ```
 
