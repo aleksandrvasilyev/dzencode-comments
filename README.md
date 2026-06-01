@@ -1,87 +1,52 @@
-# Welcome to React Router!
+# Comments — Frontend (React SPA)
 
-A modern, production-ready template for building full-stack React applications using React Router.
+Minimal React single-page app for the comments board. It talks to the NestJS
+backend (in `../backend`) over REST + WebSocket.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
+Stack: React 19, React Router 7 (SPA mode), Tailwind CSS 4, socket.io-client.
 
 ## Features
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
+- Comment form: User Name, E-mail, Home page (optional), CAPTCHA (image), Text.
+- Client + server validation (User Name: latin/digits, e-mail, URL home page).
+- HTML toolbar buttons (`[i] [strong] [code] [a]`) that wrap the selection.
+- Live preview (server-sanitized) without page reload.
+- Cascading replies (unlimited nesting).
+- Top-level comments are sortable by **User Name**, **E-mail**, **Date** (asc/desc),
+  default order is LIFO (newest first), paginated 25 per page.
+- File attachments: images (JPG/GIF/PNG, resized to ≤320×240 by the server) or a
+  `.txt` file (≤100 KB), with client-side checks.
+- Lightbox viewer (fade/zoom) for images and text files.
+- Realtime updates via WebSocket (`comment:created`).
+- XSS safe: only the server-sanitized HTML is rendered.
 
-## Getting Started
+## Getting started
 
-### Installation
+The backend must be running first (defaults to `http://localhost:3000`):
 
-Install the dependencies:
+```bash
+cd ../backend && npm run start:dev
+```
+
+Then start the frontend:
 
 ```bash
 npm install
+npm run dev          # http://localhost:5173
 ```
 
-### Development
+### Configuration
 
-Start the development server with HMR:
+The API origin defaults to `http://localhost:3000`. Override it with an env var:
 
 ```bash
-npm run dev
+# .env
+VITE_API_URL=http://localhost:3000
 ```
 
-Your application will be available at `http://localhost:5173`.
-
-## Building for Production
-
-Create a production build:
+## Build
 
 ```bash
-npm run build
+npm run build        # outputs a static SPA to build/client
+npm run typecheck
 ```
-
-## Deployment
-
-### Docker Deployment
-
-To build and run using Docker:
-
-```bash
-docker build -t my-app .
-
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.

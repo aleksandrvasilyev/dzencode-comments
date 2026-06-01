@@ -1,9 +1,8 @@
 import type { Config } from "@react-router/dev/config";
 
 export default {
-  // Config options...
-  // Server-side render by default, to enable SPA mode set this to `false`
-  ssr: true,
+  // Pure client-side SPA: the app talks to the NestJS API over REST + WebSocket.
+  ssr: false,
   future: {
     v8_middleware: true,
     v8_passThroughRequests: true,

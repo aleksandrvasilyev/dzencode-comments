@@ -7,9 +7,19 @@
 
 html,
 body {
-  @apply bg-white dark:bg-gray-950;
+  @apply bg-slate-50 text-slate-900;
+}
 
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+/* Rendering of the allowed HTML tags inside a comment / preview. */
+.comment-body a {
+  @apply text-indigo-600 underline;
+}
+.comment-body code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-slate-800;
+}
+.comment-body i {
+  font-style: italic;
+}
+.comment-body strong {
+  font-weight: 700;
 }
