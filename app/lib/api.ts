@@ -1,10 +1,17 @@
 // Thin client for the NestJS Comments API.
-// The origin is configurable via VITE_API_URL (defaults to the local backend).
+//
+// Origin resolution:
+//   - VITE_API_URL, if set, always wins.
+//   - In dev (two separate servers) we default to the local backend on :3000.
+//   - In a production build the app is served by Nest itself, so we use the
+//     same origin (relative URLs) — this is what the single Docker image does.
+
+const configured = import.meta.env.VITE_API_URL?.replace(/\/$/, "");
 
 export const API_ORIGIN =
-  import.meta.env.VITE_API_URL?.replace(/\/$/, "") ?? "http://localhost:3000";
+  configured ?? (import.meta.env.DEV ? "http://localhost:3000" : "");
 
-export const API_BASE = `${API_ORIGIN}/api`;
+export const API_BASE = API_ORIGIN ? `${API_ORIGIN}/api` : "/api";
 
 export type SortBy = "createdAt" | "userName" | "email";
 export type SortOrder = "asc" | "desc";
