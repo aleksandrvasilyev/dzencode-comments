@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+  @apply bg-slate-50 text-slate-900;
+}
+
+/* Rendering of the allowed HTML tags inside a comment / preview. */
+.comment-body a {
+  @apply text-indigo-600 underline;
+}
+.comment-body code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] text-slate-800;
+}
+.comment-body i {
+  font-style: italic;
+}
+.comment-body strong {
+  font-weight: 700;
+}
