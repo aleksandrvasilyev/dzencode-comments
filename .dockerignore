@@ -1,0 +1,13 @@
+**/node_modules
+**/dist
+**/build
+backend/generated
+backend/uploads
+**/.env
+**/.git
+**/.gitignore
+**/.DS_Store
+**/*.log
+**/coverage
+.react-router
+frontend/.react-router

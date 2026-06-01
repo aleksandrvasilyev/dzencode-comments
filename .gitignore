@@ -1,0 +1,19 @@
+# Dependencies
+**/node_modules
+
+# Builds
+**/dist
+**/build
+backend/generated
+frontend/.react-router
+
+# Runtime
+backend/uploads
+
+# Env
+.env
+**/.env
+
+# Misc
+**/.DS_Store
+**/*.log
