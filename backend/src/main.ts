@@ -18,6 +18,18 @@ async function bootstrap(): Promise<void> {
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'cross-origin' },
+      // The bundled SPA ships inline bootstrap scripts and loads Google Fonts,
+      // so we relax CSP to let it run. User-supplied content is still protected
+      // against XSS by server-side sanitization (sanitize-html) and React escaping.
+      contentSecurityPolicy: {
+        directives: {
+          'script-src': ["'self'", "'unsafe-inline'"],
+          'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          'font-src': ["'self'", 'https://fonts.gstatic.com'],
+          'img-src': ["'self'", 'data:', 'blob:'],
+          'connect-src': ["'self'"],
+        },
+      },
     }),
   );
 
