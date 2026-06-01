@@ -1,0 +1,70 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AttachmentType {
+  IMAGE
+  TEXT
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  userName  String   @map("user_name")
+  email     String
+  homePage  String?  @map("home_page")
+  createdAt DateTime @default(now()) @map("create_at")
+
+  comments Comment[]
+
+  @@unique([userName, email])
+  @@index([email])
+  @@map("users")
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @map("user_id")
+  text      String
+  parentId  Int?     @map("parent_id")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user        User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent      Comment?     @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies     Comment[]    @relation("CommentReplies")
+  attachments Attachment[]
+
+  @@index([parentId])
+  @@index([createdAt])
+  @@map("comments")
+}
+
+model Attachment {
+  id           Int      @id @default(autoincrement())
+  commentId    Int      @map("comment_id")
+  originalName String   @map("original_name")
+  fileName     String   @map("file_name")
+  mimeType     String   @map("mime_type")
+  size         Int
+  width        Int?
+  height       Int?
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  comment Comment        @relation(fields: [commentId], references: [id], onDelete: Cascade)
+  type    AttachmentType
+
+  @@index([commentId])
+  @@map("attachments")
+}
