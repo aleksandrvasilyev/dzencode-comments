@@ -34,10 +34,26 @@ A small full-stack comments board (SPA test task).
 
 ---
 
+## Get the code
+
+```bash
+git clone <repository-url> dzencode-comments
+cd dzencode-comments
+```
+
+Already cloned earlier? Pull the latest changes instead:
+
+```bash
+git pull
+```
+
+---
+
 ## Run with Docker (recommended)
 
 This is the simplest way — one command starts the app, PostgreSQL and Redis.
-Migrations run automatically on startup.
+Migrations run automatically on startup. Run these from the project root
+(the folder you just cloned into).
 
 ```bash
 cp .env.example .env          # optional: tweak secrets/ports
